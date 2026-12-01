@@ -1,3 +1,4 @@
+import { PLAN_NAME } from "@/lib/brand";
 export type CourseCategory = "ai" | "data" | "dev" | "cloud";
 
 export const CATEGORIES: { id: CourseCategory | "all"; label: string }[] = [
@@ -43,7 +44,7 @@ export type Plan = {
 export const PLANS: Plan[] = [
   { name: "Starter", tagline: "Try the platform", price: "Free", features: ["5 free courses", "2 guided projects", "Community access"], cta: "Sign up free" },
   {
-    name: "Euron One",
+    name: PLAN_NAME,
     tagline: "The full subscription",
     price: { monthly: 999, yearly: 7199 },
     features: [
@@ -52,10 +53,10 @@ export const PLANS: Plan[] = [
       "Resume builder, job matching & mock interviews",
       "Certificates & 24/7 doubt support",
     ],
-    cta: "Get Euron One",
+    cta: `Get ${PLAN_NAME}`,
     featured: true,
   },
-  { name: "Teams", tagline: "For colleges & companies", price: "Custom", features: ["Everything in Euron One", "Admin dashboard & analytics", "Dedicated success manager"], cta: "Contact sales" },
+  { name: "Teams", tagline: "For colleges & companies", price: "Custom", features: [`Everything in ${PLAN_NAME}`, "Admin dashboard & analytics", "Dedicated success manager"], cta: "Contact sales" },
 ];
 
 // Placeholder testimonials — replace with real, consented quotes before going live.

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import NewsletterForm from "./NewsletterForm";
 import { Container, Logo } from "./ui";
+import { BRAND } from "@/lib/brand";
 
 const COLUMNS = [
   { title: "Platform", links: [["Courses", "/courses"], ["Projects", "/#projects"], ["Career Tools", "/#career"], ["Pricing", "/#pricing"]] },
@@ -27,7 +28,7 @@ export default function Footer() {
         ))}
       </Container>
       <Container className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-ink-3 pt-6">
-        <small>© {new Date().getFullYear()} Euron clone — built for learning purposes.</small>
+        <small>© {new Date().getFullYear()} {BRAND}</small>
         <div className="flex gap-2">
           {[["LinkedIn", "in"], ["YouTube", "▶"], ["X", "𝕏"]].map(([label, icon]) => (
             <a key={label} href="#" aria-label={label} className="grid size-9 place-items-center rounded-[10px] bg-ink-2 font-bold text-slate-300 transition hover:bg-primary hover:text-white">

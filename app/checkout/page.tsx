@@ -6,8 +6,9 @@ import { mockPaymentsAllowed } from "@/lib/razorpay";
 import { requireUser } from "@/lib/auth";
 import { PLANS } from "@/lib/data";
 import Link from "next/link";
+import { BRAND } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Checkout — Euron" };
+export const metadata: Metadata = { title: `Checkout — ${BRAND}` };
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ billing?: string; next?: string }> }) {
   const { billing: b, next } = await searchParams;

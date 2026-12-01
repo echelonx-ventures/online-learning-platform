@@ -7,12 +7,13 @@ import { enroll } from "@/app/actions/learning";
 import { getSession } from "@/lib/auth";
 import { CATEGORY_LABEL } from "@/lib/data";
 import { getActiveSubscription, getCourseBySlug, getEnrollment } from "@/lib/queries";
+import { BRAND, PLAN_NAME } from "@/lib/brand";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = await getCourseBySlug((await params).slug);
-  return { title: course ? `${course.title} — Euron` : "Course not found", description: course?.description };
+  return { title: course ? `${course.title} — ${BRAND}` : "Course not found", description: course?.description };
 }
 
 export default async function CoursePage({ params }: Props) {
@@ -70,7 +71,7 @@ export default async function CoursePage({ params }: Props) {
         </div>
 
         <aside className="h-fit rounded-[22px] border border-line p-6 shadow-card lg:sticky lg:top-24">
-          <p className="text-sm text-muted">{course.isFree ? "Free for everyone" : "Included with Euron One"}</p>
+          <p className="text-sm text-muted">{course.isFree ? "Free for everyone" : `Included with ${PLAN_NAME}`}</p>
           <p className="mb-5 font-display text-3xl font-extrabold text-ink">{course.isFree ? "₹0" : "From ₹999/mo"}</p>
           {enrollment ? (
             <>

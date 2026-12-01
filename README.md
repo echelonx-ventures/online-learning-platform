@@ -1,6 +1,6 @@
-# Euron Clone — Next.js full-stack
+# Online Learning Platform — white-label, Next.js full-stack
 
-A learning-platform site inspired by euron.one: a marketing site plus a working backend (auth, courses, enrollments, subscriptions, admin).
+A white-label online learning platform: a marketing site plus a working backend (auth, courses, enrollments, subscriptions, admin). Set `NEXT_PUBLIC_BRAND_NAME` and `NEXT_PUBLIC_PLAN_NAME` to brand it for each deployment (defaults: "Academy", "All Access").
 
 ## Stack
 | Layer | Choice |
@@ -19,13 +19,13 @@ cp .env.example .env.local     # then set AUTH_SECRET (openssl rand -base64 32)
 npm run setup                  # create tables + seed courses, projects, admin user
 npm run dev                    # http://localhost:5566
 ```
-Seeded admin: `admin@euron.local` / `admin12345` (override with `ADMIN_EMAIL` / `ADMIN_PASSWORD` before seeding). **Change this before deploying.**
+Seeded admin: `admin@example.local` / `admin12345` (override with `ADMIN_EMAIL` / `ADMIN_PASSWORD` before seeding). **Change this before deploying.**
 
 ## Features
 - **Landing page** — hero with live DB stats, filterable course explorer, projects, career tools, pricing, FAQ, newsletter.
 - **Courses** — `/courses` with server-side search + category filters; `/courses/[slug]` detail pages.
 - **Auth** — `/signup`, `/login`, logout; protected routes redirect to login and back (`?next=`).
-- **Subscriptions** — `/checkout` takes payment via Razorpay and activates Euron One; free courses are open to all, paid ones require an active subscription. Cancel keeps access until period end.
+- **Subscriptions** — `/checkout` takes payment via Razorpay and activates the paid plan; free courses are open to all, paid ones require an active subscription. Cancel keeps access until period end.
 - **Dashboard** — enrolled courses, progress tracking, subscription management.
 - **Admin** (`/admin`, admin role only) — create / publish / delete courses, view users, sales leads, newsletter subscribers.
 - **Teams** — `/contact` lead form stored in the DB.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
+import { BRAND } from "@/lib/brand";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -15,7 +16,7 @@ const hanken = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Euron — One Student, One Subscription",
+  title: `${BRAND} — One Student, One Subscription`,
   description:
     "One subscription for industry-ready courses, AI-powered projects, resume tools, job matching and interview prep.",
 };
