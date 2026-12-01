@@ -5,8 +5,9 @@ import CourseCard from "@/components/CourseCard";
 import { Container, inputClass, buttonClass } from "@/components/ui";
 import { CATEGORIES } from "@/lib/data";
 import { listCourses } from "@/lib/queries";
+import { BRAND, PLAN_NAME } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Courses — Euron" };
+export const metadata: Metadata = { title: `Courses — ${BRAND}` };
 
 export default async function CoursesPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string }> }) {
   const { q = "", category = "all" } = await searchParams;
@@ -25,7 +26,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
       <section className="bg-tint py-14">
         <Container>
           <h1 className="mb-2 text-4xl font-extrabold sm:text-5xl">All courses</h1>
-          <p className="mb-6 text-muted">Every course below is included with Euron One. Free courses are open to everyone.</p>
+          <p className="mb-6 text-muted">Every course below is included with {PLAN_NAME}. Free courses are open to everyone.</p>
           <form className="flex max-w-xl gap-2" action="/courses">
             {category !== "all" && <input type="hidden" name="category" value={category} />}
             <input name="q" defaultValue={q} placeholder="Search courses…" className={inputClass} aria-label="Search courses" />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { login, signup } from "@/app/actions/auth";
 import { FieldError, buttonClass, inputClass } from "./ui";
+import { BRAND } from "@/lib/brand";
 
 export default function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: string }) {
   const [state, action, pending] = useActionState(mode === "login" ? login : signup, undefined);
@@ -40,7 +41,7 @@ export default function AuthForm({ mode, next }: { mode: "login" | "signup"; nex
         {pending ? "Please wait…" : mode === "login" ? "Log in" : "Create account"}
       </button>
       <p className="text-center text-sm text-muted">
-        {mode === "login" ? "New to Euron? " : "Already have an account? "}
+        {mode === "login" ? `New to ${BRAND}? ` : "Already have an account? "}
         <Link
           href={`/${mode === "login" ? "signup" : "login"}${next ? `?next=${encodeURIComponent(next)}` : ""}`}
           className="font-semibold text-primary-700 hover:underline"

@@ -5,8 +5,9 @@ import { Container, buttonClass } from "@/components/ui";
 import { cancelSubscription, unenroll, updateProgress } from "@/app/actions/learning";
 import { requireUser } from "@/lib/auth";
 import { getSubscription, listEnrollments, listPayments } from "@/lib/queries";
+import { BRAND, PLAN_NAME } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Dashboard — Euron" };
+export const metadata: Metadata = { title: `Dashboard — ${BRAND}` };
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ subscribed?: string }> }) {
   const user = await requireUser("/dashboard");
@@ -26,7 +27,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <Container>
           {subscribed && (
             <p className="mb-6 rounded-xl bg-primary-50 px-4 py-3 font-semibold text-primary-700">
-              🎉 Your Euron One subscription is active. Every course is now unlocked.
+              🎉 Your {PLAN_NAME} subscription is active. Every course is now unlocked.
             </p>
           )}
           <h1 className="text-3xl font-extrabold sm:text-4xl">Hi, {user.name.split(" ")[0]} 👋</h1>
@@ -96,7 +97,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           {sub ? (
             <>
               <p className="text-muted">
-                Euron One · <span className="capitalize">{sub.billing}</span>
+                {PLAN_NAME} · <span className="capitalize">{sub.billing}</span>
               </p>
               <p className="mt-3 text-sm">
                 {sub.status === "active" ? "Renews" : "Access ends"} on{" "}
@@ -113,7 +114,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           ) : (
             <>
               <p className="mb-5 text-muted">You&apos;re on the free plan. Unlock every course and career tool.</p>
-              <Link href="/checkout?billing=yearly" className={buttonClass("primary", "md", "w-full")}>Upgrade to Euron One</Link>
+              <Link href="/checkout?billing=yearly" className={buttonClass("primary", "md", "w-full")}>Upgrade to {PLAN_NAME}</Link>
             </>
           )}
         </div>

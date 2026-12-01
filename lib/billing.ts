@@ -9,7 +9,7 @@ export type Billing = "monthly" | "yearly";
 /** Server-side source of truth for prices, in paise. Never trust an amount from the client. */
 export function priceInPaise(billing: Billing) {
   const plan = PLANS.find((p) => p.featured);
-  if (!plan || typeof plan.price === "string") throw new Error("Euron One plan is misconfigured");
+  if (!plan || typeof plan.price === "string") throw new Error("The featured plan is misconfigured");
   return plan.price[billing] * 100;
 }
 

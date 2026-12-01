@@ -39,7 +39,7 @@ export async function createCheckoutOrder(billingInput: string): Promise<Checkou
     const order = await createRazorpayOrder({
       amount,
       receipt,
-      notes: { userId: String(user.id), billing: billing.data, plan: "euron_one" },
+      notes: { userId: String(user.id), billing: billing.data, plan: "all_access" },
     });
     await db.insert(payments).values({ userId: user.id, orderId: order.id, billing: billing.data, amount, currency: order.currency });
     return { mode: "razorpay", keyId, orderId: order.id, amount, currency: order.currency, prefill: { name: user.name, email: user.email } };

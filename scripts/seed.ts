@@ -31,7 +31,7 @@ async function main() {
   await db.insert(schema.courses).values(COURSES).onConflictDoNothing();
   await db.insert(schema.projects).values(PROJECTS).onConflictDoNothing();
 
-  const email = process.env.ADMIN_EMAIL ?? "admin@euron.local";
+  const email = process.env.ADMIN_EMAIL ?? "admin@example.local";
   const password = process.env.ADMIN_PASSWORD ?? "admin12345";
   await db
     .insert(schema.users)

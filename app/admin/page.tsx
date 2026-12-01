@@ -7,8 +7,9 @@ import { deleteCourse, togglePublish } from "@/app/actions/admin";
 import { requireAdmin } from "@/lib/auth";
 import { CATEGORY_LABEL } from "@/lib/data";
 import { getAdminOverview, listCourses } from "@/lib/queries";
+import { BRAND } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Admin — Euron" };
+export const metadata: Metadata = { title: `Admin — ${BRAND}` };
 
 const fmt = (d: Date) => d.toLocaleDateString("en-IN", { dateStyle: "medium" });
 

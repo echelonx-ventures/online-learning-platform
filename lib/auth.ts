@@ -6,7 +6,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { eq } from "drizzle-orm";
 import { db, users } from "@/lib/db";
 
-const COOKIE = "euron_session";
+const COOKIE = "session";
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 function secret() {

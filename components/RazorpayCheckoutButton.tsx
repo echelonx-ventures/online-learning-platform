@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createCheckoutOrder, reportCheckoutFailure, verifyCheckoutPayment } from "@/app/actions/payments";
 import { buttonClass } from "./ui";
+import { BRAND, PLAN_NAME } from "@/lib/brand";
 
 type RazorpayResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 type RazorpayInstance = { open: () => void; on: (event: "payment.failed", cb: (r: { error: { description?: string } }) => void) => void };
@@ -42,8 +43,8 @@ export default function RazorpayCheckoutButton({ billing, next, label }: { billi
       order_id: order.orderId,
       amount: order.amount,
       currency: order.currency,
-      name: "Euron",
-      description: `Euron One — ${billing}`,
+      name: BRAND,
+      description: `${PLAN_NAME} — ${billing}`,
       prefill: order.prefill,
       theme: { color: "#0e99ad" },
       handler: async (response: RazorpayResponse) => {

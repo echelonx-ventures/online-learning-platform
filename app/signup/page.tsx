@@ -3,8 +3,9 @@ import { redirect } from "next/navigation";
 import AuthForm from "@/components/AuthForm";
 import AuthLayout from "@/components/AuthLayout";
 import { getSession } from "@/lib/auth";
+import { BRAND } from "@/lib/brand";
 
-export const metadata: Metadata = { title: "Sign up — Euron" };
+export const metadata: Metadata = { title: `Sign up — ${BRAND}` };
 
 export default async function SignupPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   if (await getSession()) redirect("/dashboard");

@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { BRAND } from "@/lib/brand";
 
 type Variant = "primary" | "outline" | "ghost" | "light";
 type Size = "md" | "lg";
@@ -65,9 +66,9 @@ export function CheckList({ items, dark = false, className = "" }: { items: stri
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <a href="/" aria-label="Euron home" className={`inline-flex items-center gap-2 font-display text-2xl font-extrabold tracking-tighter ${light ? "text-white" : "text-ink"}`}>
-      <span className="grid size-[34px] place-items-center rounded-[10px] bg-linear-135 from-primary to-accent text-lg text-white">E</span>
-      euron
+    <a href="/" aria-label={`${BRAND} home`} className={`inline-flex items-center gap-2 font-display text-2xl font-extrabold tracking-tighter ${light ? "text-white" : "text-ink"}`}>
+      <span className="grid size-[34px] place-items-center rounded-[10px] bg-linear-135 from-primary to-accent text-lg text-white">{BRAND.charAt(0)}</span>
+      {BRAND.toLowerCase()}
     </a>
   );
 }
